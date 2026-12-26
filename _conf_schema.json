@@ -1,0 +1,179 @@
+{
+  "deepseek_api_key": {
+    "type": "string",
+    "description": "DeepSeek API Key（可选）",
+    "hint": "多个 Key 用换行或逗号分隔。留空时自动复用 AstrBot 网页搜索配置里的 DeepSeek Key（provider_settings.websearch_deepseek_key），也可用环境变量 DEEPSEEK_API_KEY。",
+    "default": "",
+    "secret": true
+  },
+  "deepseek_base_url": {
+    "type": "string",
+    "description": "DeepSeek API Base URL",
+    "hint": "默认 https://api.deepseek.com；路径 /v1/tools/search 会自动补上。",
+    "default": "https://api.deepseek.com"
+  },
+  "serpapi_key": {
+    "type": "string",
+    "description": "SerpAPI Key（可选，用于 Google Lens / Google Images）",
+    "hint": "多个 Key 用换行或逗号分隔。留空时复用 AstrBot 网页搜索配置里的 SerpAPI Key。",
+    "default": "",
+    "secret": true
+  },
+  "saucenao_key": {
+    "type": "string",
+    "description": "SauceNAO API Key（可选）",
+    "hint": "SauceNAO 已不支持匿名 API；不填则 SauceNAO 引擎跳过。",
+    "default": "",
+    "secret": true
+  },
+  "proxy": {
+    "type": "string",
+    "description": "出站代理（可选）",
+    "hint": "例如 http://127.0.0.1:7897。填 direct / none 强制直连；留空沿用 AstrBot 进程的环境变量代理。",
+    "default": ""
+  },
+  "enable_deepseek": {
+    "type": "bool",
+    "description": "启用 DeepSeek 图片搜索（以图搜图 + 以文搜图）",
+    "default": true
+  },
+  "enable_google_lens": {
+    "type": "bool",
+    "description": "启用 Google Lens（需要 SerpAPI Key）",
+    "default": false
+  },
+  "enable_yandex": {
+    "type": "bool",
+    "description": "启用 Yandex 以图搜图",
+    "default": true
+  },
+  "enable_saucenao": {
+    "type": "bool",
+    "description": "启用 SauceNAO（需要 API Key）",
+    "default": false
+  },
+  "enable_iqdb": {
+    "type": "bool",
+    "description": "启用 IQDB（二次元图库，较慢）",
+    "default": true
+  },
+  "enable_bing_images": {
+    "type": "bool",
+    "description": "启用 Bing 图片（按描述找图）",
+    "default": true
+  },
+  "enable_google_images": {
+    "type": "bool",
+    "description": "启用 Google Images（需要 SerpAPI Key）",
+    "default": false
+  },
+  "engine_timeout_seconds": {
+    "type": "int",
+    "description": "单引擎超时（秒）",
+    "hint": "IQDB 较慢，实际至少 70 秒。",
+    "default": 40,
+    "slider": {"min": 5, "max": 120, "step": 5}
+  },
+  "max_results_per_engine": {
+    "type": "int",
+    "description": "每个引擎请求/保留的结果数",
+    "default": 5,
+    "slider": {"min": 1, "max": 20, "step": 1}
+  },
+  "max_results_total": {
+    "type": "int",
+    "description": "以图搜图最终返回给模型的候选总数",
+    "default": 12,
+    "slider": {"min": 1, "max": 30, "step": 1}
+  },
+  "find_default_count": {
+    "type": "int",
+    "description": "find_image 默认返回的候选数量",
+    "default": 5,
+    "slider": {"min": 1, "max": 10, "step": 1}
+  },
+  "verify_candidates": {
+    "type": "int",
+    "description": "最多下载并做 dHash 指纹比对的候选数",
+    "hint": "设为 0 关闭指纹核验；数值越大越慢。",
+    "default": 12,
+    "slider": {"min": 0, "max": 30, "step": 1}
+  },
+  "hash_same_threshold": {
+    "type": "int",
+    "description": "判为同一张图的 dHash 距离上限",
+    "default": 8,
+    "slider": {"min": 0, "max": 32, "step": 1}
+  },
+  "hash_similar_threshold": {
+    "type": "int",
+    "description": "判为相似图的 dHash 距离上限",
+    "default": 20,
+    "slider": {"min": 0, "max": 64, "step": 1}
+  },
+  "iqdb_min_similarity": {
+    "type": "int",
+    "description": "IQDB 最低相似度（%）",
+    "default": 70,
+    "slider": {"min": 0, "max": 100, "step": 5}
+  },
+  "cache_enabled": {
+    "type": "bool",
+    "description": "启用按图缓存（只缓存有候选的结果）",
+    "default": true
+  },
+  "cache_days": {
+    "type": "int",
+    "description": "按图缓存保留天数",
+    "default": 30,
+    "slider": {"min": 0, "max": 365, "step": 1}
+  },
+  "recent_image_ttl_seconds": {
+    "type": "int",
+    "description": "会话最近图片可回看的秒数",
+    "default": 300,
+    "slider": {"min": 30, "max": 3600, "step": 30}
+  },
+  "max_send_images": {
+    "type": "int",
+    "description": "send_image 单次最多发送图片数",
+    "default": 3,
+    "slider": {"min": 1, "max": 10, "step": 1}
+  },
+  "max_input_mb": {
+    "type": "int",
+    "description": "单张输入图片大小上限（MiB）",
+    "default": 25,
+    "slider": {"min": 1, "max": 64, "step": 1}
+  },
+  "download_max_mb": {
+    "type": "int",
+    "description": "候选图片下载大小上限（MiB）",
+    "default": 8,
+    "slider": {"min": 1, "max": 32, "step": 1}
+  },
+  "image_max_edge": {
+    "type": "int",
+    "description": "上传前图片最长边（像素）",
+    "default": 1600,
+    "slider": {"min": 256, "max": 4096, "step": 64}
+  },
+  "image_jpeg_quality": {
+    "type": "int",
+    "description": "上传前 JPEG 压缩质量",
+    "default": 88,
+    "slider": {"min": 40, "max": 95, "step": 1}
+  },
+  "allow_fake_ip": {
+    "type": "bool",
+    "description": "允许 Clash fake-ip 段（198.18.0.0/15）",
+    "hint": "开代理且使用 fake-ip 模式时需要开启，否则候选图片下载会被 SSRF 检查拒绝。",
+    "default": true
+  },
+  "blocked_domains": {
+    "type": "text",
+    "description": "屏蔽的域名列表（每行或逗号分隔）",
+    "hint": "来源页或候选图域名命中（含子域）时不收录，例如某些成人或垃圾站点。",
+    "default": ""
+  }
+}

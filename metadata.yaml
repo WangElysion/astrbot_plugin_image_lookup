@@ -1,0 +1,16 @@
+name: astrbot_plugin_image_lookup
+display_name: 多引擎搜图（Image Lookup）
+desc: |
+  给 LLM 的以图搜图和按描述找图工具：模型可自主调用 reverse_image_search / find_image / send_image。
+  以图搜图接 DeepSeek 图片搜索、Yandex、IQDB，可选 Google Lens（SerpAPI）与 SauceNAO；
+  用 dHash 做候选图指纹核验，结果按“同一张/相似/未验证”标注，支持按图缓存与后台任务。
+  按描述找图接 DeepSeek 文搜图、Bing 图片，可选 Google Images（SerpAPI）；找到候选后由 LLM 决定是否调用 send_image 发图。
+author: elysion
+version: 0.1.0
+short_desc: 多引擎以图搜图与按描述找图（模型自主调用，dHash 核验）
+tags:
+  - image
+  - search
+  - reverse-image-search
+  - llm-tool
+astrbot_version: ">=4.30.5,<5"
