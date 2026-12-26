@@ -100,3 +100,7 @@ python tests/test_offline.py
 - 后台任务结果由 AstrBot 的 `wake_main_agent` 唤醒主 Agent 后呈现；如果 AstrBot 在处理期间重启，后台任务会丢失。
 - `find_image` 是同步调用（最长约 90 秒），不会自动发图；`send_image` 只能发送最近 1 小时内、仍在当前会话结果库里的编号。
 - 百度以图搜图/百度图片 v1 未接入（见上）。
+
+## License
+
+本项目采用 [MIT License](LICENSE)。
